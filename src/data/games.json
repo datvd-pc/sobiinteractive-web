@@ -1,4 +1,15 @@
 [
+  {
+    "name": "Storm City: Tornado Simulator",
+    "slug": "storm-city",
+    "icon": "storm",
+    "genre": "Casual Simulation",
+    "status": "LIVE",
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.sobiinteractive.stormcity",
+    "appStore": "",
+    "description": "Steer a tornado through 60 levels across three cities. Swallow cars, buildings and rival storms to grow bigger.",
+    "legalSummary": "The Android game saves progress on your device. SOBI collects and shares no personal data through gameplay. The game has no ads or in-app purchases."
+  },
   { "name": "Purr Parking", "icon": "purr", "genre": "Car Jam Puzzle", "status": "IN DEVELOPMENT", "googlePlay": "", "appStore": "" },
   { "name": "Hex Haulers", "icon": "hex", "genre": "Hexa Sort Puzzle", "status": "IN DEVELOPMENT", "googlePlay": "", "appStore": "" },
   { "name": "Juice Lines", "icon": "juice", "genre": "Draw Puzzle", "status": "IN DEVELOPMENT", "googlePlay": "", "appStore": "" },

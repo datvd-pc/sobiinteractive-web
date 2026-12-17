@@ -18,9 +18,11 @@ const jsonLd = {
       '@type': 'VideoGame',
       name: g.name,
       genre: g.genre,
-      gamePlatform: ['Android', 'iOS'],
+      gamePlatform: g.status === 'LIVE'
+        ? [g.googlePlay && 'Android', g.appStore && 'iOS'].filter(Boolean)
+        : ['Android', 'iOS'],
       author: orgRef,
-      url: `${SITE}/#games`,
+      url: g.googlePlay || g.appStore || `${SITE}/#games`,
     },
   })),
 };
@@ -49,17 +51,13 @@ const jsonLd = {
 
   <section class="section" id="games">
     <div class="wrap">
-      <div class="games__head">
-        <h2 data-reveal>Our games</h2>
-        <div data-reveal>
-          <p class="split__big">What we are working on.</p>
-          <p class="lead">Some of our games are still in development, and some are being prepared with our partners. Store links will be added as each game launches.</p>
-        </div>
-      </div>
+      <h2 data-reveal>Our games</h2>
       <div class="games">
         {games.map((g) => (
           <GameCard
             name={g.name}
+            slug={g.slug}
+            description={g.description}
             icon={gameIcons[g.icon]}
             genre={g.genre}
             status={g.status as 'IN DEVELOPMENT' | 'COMING SOON' | 'LIVE'}
@@ -109,24 +107,24 @@ const jsonLd = {
   .hero__text { margin: 40px 0 0; }
   .hero__actions { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
 
-  .split, .games__head {
+  .split {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 48px;
     align-items: start;
   }
   .split__big { margin: 0 0 20px; font-size: clamp(24px, 3vw, 36px); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
-  .split .lead, .games__head .lead { margin: 0; }
+  .split .lead { margin: 0; }
 
   .games {
-    margin-top: 72px;
+    margin-top: 40px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
   @media (max-width: 900px) {
-    .split, .games__head { grid-template-columns: 1fr; gap: 24px; }
-    .games { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 48px; }
+    .split { grid-template-columns: 1fr; gap: 24px; }
+    .games { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
   }
   @media (max-width: 560px) {
     .games { gap: 10px; }

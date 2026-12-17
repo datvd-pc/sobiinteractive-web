@@ -1,44 +1,59 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import GameLegalLinks from './GameLegalLinks.astro';
 
 interface Props {
   name: string;
+  slug?: string;
+  description?: string;
   icon: ImageMetadata;
   genre: string;
   status: 'IN DEVELOPMENT' | 'COMING SOON' | 'LIVE';
   googlePlay?: string;
   appStore?: string;
 }
-const { name, icon, genre, status, googlePlay, appStore } = Astro.props;
+const { name, slug, description, icon, genre, status, googlePlay, appStore } = Astro.props;
 const showBadges = status !== 'IN DEVELOPMENT';
 const live = status === 'LIVE';
 const stores = [
   { url: googlePlay, img: '/badges/google-play.png', alt: 'Get it on Google Play', cls: 'gp' },
   { url: appStore, img: '/badges/app-store.svg', alt: 'Download on the App Store', cls: 'as' },
 ].filter((s) => s.url || !live);
+const store = live && stores.length === 1 ? stores[0] : undefined;
+const Cover = store ? 'a' : 'div';
 ---
-<article class="game" data-reveal>
-  <Image src={icon} alt={`${name} game icon`} width={360} height={360} class="game__icon" loading="lazy" />
-  <h3 class="game__name">{name}</h3>
-  <p class="game__meta">
-    <span class="game__genre">{genre}</span>
-    <span class="game__dot" aria-hidden="true">·</span>
-    <span class="game__status">{status}</span>
-  </p>
-  {showBadges && (
-    <div class="game__stores">
-      {stores.map((s) =>
-        live ? (
-          <a href={s.url} target="_blank" rel="noopener" class={`badge badge--${s.cls}`}>
-            <img src={s.img} alt={s.alt} />
-          </a>
-        ) : (
-          <span class={`badge badge--${s.cls} is-off`} aria-disabled="true">
-            <img src={s.img} alt={`${s.alt} (coming soon)`} />
-          </span>
-        )
+<article class:list={['game', { 'game--live': live }]} data-reveal>
+  <Cover class="game__cover" href={store?.url} target={store && '_blank'} rel={store && 'noopener'} aria-label={store && `${name} — ${store.alt}`}>
+    <Image src={icon} alt={`${name} game icon`} width={360} height={360} class="game__icon" loading="lazy" />
+  </Cover>
+  <div class="game__info">
+    <h3 class="game__name">{name}</h3>
+    <p class="game__meta">
+      <span class="game__genre">{genre}</span>
+      <span class="game__dot" aria-hidden="true">·</span>
+      <span class="game__status">{status}</span>
+    </p>
+    {description && <p class="game__description">{description}</p>}
+  </div>
+  {(showBadges || slug) && (
+    <div class="game__actions">
+      {showBadges && (
+        <div class="game__stores">
+          {stores.map((s) =>
+            live ? (
+              <a href={s.url} target="_blank" rel="noopener" class={`badge badge--${s.cls}`}>
+                <img src={s.img} alt={s.alt} />
+              </a>
+            ) : (
+              <span class={`badge badge--${s.cls} is-off`} aria-disabled="true">
+                <img src={s.img} alt={`${s.alt} (coming soon)`} />
+              </span>
+            )
+          )}
+        </div>
       )}
+      {slug && <GameLegalLinks slug={slug} />}
     </div>
   )}
 </article>
@@ -55,9 +70,10 @@ const stores = [
     transition: border-color 0.3s;
   }
   .game:hover { border-color: #555; }
+  .game__cover { width: 100%; max-width: 180px; border-radius: 22%; }
   .game__icon {
     width: 100%;
-    max-width: 180px;
+    height: auto;
     aspect-ratio: 1;
     border-radius: 22%;
     transition: transform 0.4s ease;
@@ -83,15 +99,30 @@ const stores = [
     border: 1px solid #555;
     line-height: 1.2;
   }
-  .game__stores { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+  .game__actions { margin-top: 24px; display: grid; justify-items: center; gap: 20px; }
+  .game__stores { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+  .game--live { grid-column: 1 / -1; }
+  .game--live .game__name { line-height: 1.12; text-wrap: balance; }
+  .game__description { font-weight: 300; margin: 14px 0 0; color: #d6d6d6; max-width: 52ch; }
+  @media (min-width: 800px) {
+    .game--live {
+      display: grid;
+      grid-template-columns: minmax(140px, 16%) 1fr auto;
+      gap: clamp(20px, 3vw, 48px);
+      padding: 32px;
+    }
+    .game--live .game__info { text-align: left; }
+    .game--live .game__meta { justify-content: flex-start; }
+    .game--live .game__name, .game--live .game__actions { margin-top: 0; }
+  }
   .badge img { height: 40px; width: auto; }
   .badge--gp img { height: 58px; margin: -9px -8px; }
   .badge.is-off { opacity: 0.35; cursor: not-allowed; }
   @media (max-width: 560px) {
     .game { padding: 22px 12px 26px; }
     .game__name { margin-top: 18px; }
-    .game__meta { flex-direction: column; gap: 6px; }
-    .game__dot { display: none; }
+    .game:not(.game--live) .game__meta { flex-direction: column; gap: 6px; }
+    .game:not(.game--live) .game__dot { display: none; }
     .game__status { font-size: 10px; letter-spacing: 0.06em; padding: 4px 6px; white-space: nowrap; }
   }
 </style>

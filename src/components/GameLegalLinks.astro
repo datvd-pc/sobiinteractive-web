@@ -1,0 +1,13 @@
+---
+interface Props { slug: string; }
+const { slug } = Astro.props;
+---
+<div class="game-links">
+  <a href={`/games/${slug}/privacy/`}>Privacy Policy</a>
+  <a href={`/games/${slug}/terms/`}>Terms of Use</a>
+</div>
+
+<style>
+  .game-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+  .game-links a { text-decoration: underline; text-underline-offset: 4px; }
+</style>

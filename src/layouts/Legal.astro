@@ -1,15 +1,40 @@
 ---
 import Base from './Base.astro';
+import { Image } from 'astro:assets';
+import games from '../data/games.json';
+import { gameIcons } from '../data/icons';
+import GameLegalLinks from '../components/GameLegalLinks.astro';
 
-interface Props { title: string; description: string; updated: string; }
-const { title, description, updated } = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  updated: string;
+  gameSlug?: string;
+  showGames?: boolean;
+}
+const { title, description, updated, gameSlug, showGames } = Astro.props;
+const game = gameSlug ? games.find((g) => g.slug === gameSlug) : undefined;
+if (gameSlug && !game) throw new Error(`Missing game for legal page: ${gameSlug}`);
+const pageTitle = [title, game?.name, 'SOBI Interactive'].filter(Boolean).join(' | ');
 ---
-<Base title={`${title} | SOBI Interactive`} description={description}>
+<Base title={pageTitle} description={description}>
   <article class="legal">
     <div class="wrap legal__in">
-      <p class="label">Legal</p>
+      {game ? (
+        <p class="legal__game">
+          <Image src={gameIcons[game.icon]} width={96} height={96} alt="" />
+          {game.name}
+        </p>
+      ) : <p class="label">Legal</p>}
       <h1>{title}</h1>
       <p class="mute legal__date">Last updated: {updated}</p>
+      {showGames && games.map((item) => item.slug && (
+        <section class="legal__notice">
+          <h2>{item.name}</h2>
+          <p>{item.legalSummary}</p>
+          <GameLegalLinks slug={item.slug} />
+        </section>
+      ))}
       <div class="prose"><slot /></div>
     </div>
   </article>
@@ -19,6 +44,11 @@ const { title, description, updated } = Astro.props;
   .legal { padding: 180px 0 120px; }
   .legal__in { max-width: 860px; }
   .legal h1 { margin-top: 16px; font-size: clamp(40px, 7vw, 72px); }
+  .legal__game { display: flex; align-items: center; gap: 14px; font-weight: 700; margin: 0 0 24px; }
+  .legal__game img { flex: none; width: 48px; height: 48px; border-radius: 22%; }
+  .legal__notice { margin-top: 32px; padding: 24px; background: var(--card); border: 1px solid var(--line); }
+  .legal__notice h2 { font-size: 20px; text-transform: none; line-height: 1.25; }
+  .legal__notice p { margin: 12px 0 16px; color: #d6d6d6; font-weight: 300; }
   .legal__date { margin: 20px 0 0; font-size: 15px; }
   .prose { margin-top: 56px; color: #d6d6d6; }
   .prose :global(h2) { margin: 56px 0 16px; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.15; color: var(--fg); }
@@ -27,7 +57,8 @@ const { title, description, updated } = Astro.props;
   .prose :global(p) { margin: 0 0 16px; }
   .prose :global(ul) { margin: 0 0 16px; padding-left: 22px; }
   .prose :global(li) { margin-bottom: 8px; }
-  .prose :global(a) { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+  .prose :global(a) { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .prose :global([id]) { scroll-margin-top: 100px; }
   .prose :global(strong) { font-weight: 700; color: var(--fg); }
   @media (max-width: 640px) { .legal { padding-top: 140px; } }
 </style>

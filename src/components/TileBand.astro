@@ -9,7 +9,7 @@ const pattern: Tile[] = [];
 const extras: Tile[] = [{ kind: 'letter', ch: 'S' }, { kind: 'letter', ch: 'O' }, { kind: 'letter', ch: 'B' }, { kind: 'letter', ch: 'I' }, { kind: 'fill' }, { kind: 'line' }];
 icons.forEach((src, i) => {
   pattern.push({ kind: 'icon', src });
-  pattern.push(extras[i % extras.length]);
+  if (extras[i]) pattern.push(extras[i]);
 });
 ---
 <div class="band" aria-hidden="true">
