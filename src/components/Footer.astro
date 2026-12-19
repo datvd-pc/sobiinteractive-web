@@ -1,4 +1,6 @@
 ---
+const towerPath = '/games/tower-in-bloom/';
+const towerPage = Astro.url.pathname.startsWith(towerPath);
 const cols = [
   { title: 'Company', links: [
     { href: '/about', label: 'About' },
@@ -10,9 +12,9 @@ const cols = [
     { href: '/partners#faq', label: 'Questions we get' },
   ] },
   { title: 'Legal', links: [
-    { href: '/privacy', label: 'Privacy Policy' },
-    { href: '/terms', label: 'Terms of Use' },
-    { href: '/data-deletion', label: 'Data Deletion' },
+    { href: towerPage ? `${towerPath}privacy/` : '/privacy', label: 'Privacy Policy' },
+    { href: towerPage ? `${towerPath}terms/` : '/terms', label: 'Terms of Use' },
+    { href: towerPage ? `${towerPath}privacy/#delete` : '/data-deletion', label: 'Data Deletion' },
   ] },
 ];
 ---
