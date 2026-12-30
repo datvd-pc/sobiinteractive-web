@@ -1,0 +1,40 @@
+---
+import Legal from '../../../layouts/Legal.astro';
+import { EMAIL } from '../../../data/seo';
+---
+<Legal
+  gameSlug="bakery-unpack"
+  title="Privacy Policy"
+  updated="30 December 2026"
+  description="How Bakery Unpack saves local progress on Android, how to erase it and how to contact SOBI Interactive."
+>
+  <p>This policy covers <strong>Bakery Unpack: Sort Puzzle</strong> for Android, package <strong>com.sobiinteractive.bakeryunpack</strong>. Sophia Business Innovation Company Limited, trading as SOBI Interactive in Vietnam, enterprise code 0801511006, provides the game.</p>
+  <p>You can play Bakery Unpack offline without creating a SOBI account. This release has no advertising and no in-app purchases. SOBI does not collect or share personal data through gameplay.</p>
+
+  <h2>What the game saves on your device</h2>
+  <ul>
+    <li><strong>Progress.</strong> The game saves your current level, highest level and completed play state so you can continue later.</li>
+    <li><strong>Service records.</strong> The game stores orders, moves, boosts, tutorial progress and up to 64 recent attempts, including time, retries and results, to restore a turn and tune the puzzles on the device.</li>
+    <li><strong>Preferences.</strong> The game remembers sound, haptic and motion settings and other local gameplay preferences.</li>
+  </ul>
+  <p>These records and their recovery copy stay in the app’s storage until the game replaces them or you erase them. Anyone who can open the game on your device may see your progress. SOBI does not receive a copy of the local save.</p>
+
+  <h2 id="delete">How to erase your save</h2>
+  <p>Open <strong>Android Settings → Apps → Bakery Unpack → Storage &amp; cache → Clear storage</strong> and confirm. Some devices call this option <strong>Clear data</strong>.</p>
+  <p>This permanently removes your local progress, attempts, preferences and recovery copy. SOBI cannot restore a local save. Manage any device backups separately in your Android settings.</p>
+
+  <h2>Platform services</h2>
+  <p>Google Play and Android may process information when you install or update the game, use device backups or share diagnostics according to your device settings. Bakery Unpack uses the Unity engine and a haptic feedback plugin. Those platform and engine services may process technical information under their own policies. See <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> and <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity’s Game Player and App User Privacy Policy</a>.</p>
+
+  <h2>Website visits and support</h2>
+  <p>Opening this policy from the game opens the SOBI Interactive website in your browser. Our hosting provider processes standard request information, including your IP address, to deliver and secure the page. The <a href="/privacy/">SOBI Interactive Privacy Policy</a> covers that visit.</p>
+  <p>When you email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, we use your email address, message and attachments to handle your request. We limit access to people handling your request and our service providers. We keep correspondence only as needed, for up to three years after our last contact unless the law requires longer.</p>
+  <p>You can request access, correction or deletion of support information by contacting us from the address you used. We respond within 30 days or sooner if required by law.</p>
+
+  <h2>Children’s privacy</h2>
+  <p>Bakery Unpack is not directed at children under 13, and we do not knowingly collect personal data from them. Please contact us if a child has sent personal information so we can locate and delete it.</p>
+
+  <h2>Changes and contact</h2>
+  <p>We will post changes on this page with an updated date and highlight significant changes on our website or in the game. For privacy questions, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+  <p>Read the <a href="/games/bakery-unpack/terms/">Bakery Unpack Terms of Use</a>.</p>
+</Legal>

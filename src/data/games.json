@@ -21,6 +21,16 @@
     "description": "Stack blocks on a flowerpot, match colors and watch your tower bloom.",
     "legalSummary": "Tower in Bloom saves your levels, coins, garden choices and picture progress on your Android device. You can play without a SOBI account."
   },
+  {
+    "name": "Bakery Unpack",
+    "slug": "bakery-unpack",
+    "icon": "bakery",
+    "genre": "Sorting Puzzle",
+    "status": "IN DEVELOPMENT",
+    "googlePlay": "",
+    "appStore": "",
+    "legalSummary": "Bakery Unpack saves your level, orders, boosts, attempts and preferences on your Android device. You can play without a SOBI account."
+  },
   { "name": "Purr Parking", "icon": "purr", "genre": "Car Jam Puzzle", "status": "IN DEVELOPMENT", "googlePlay": "", "appStore": "" },
   { "name": "Hex Haulers", "icon": "hex", "genre": "Hexa Sort Puzzle", "status": "IN DEVELOPMENT", "googlePlay": "", "appStore": "" },
   { "name": "Juice Lines", "icon": "juice", "genre": "Draw Puzzle", "status": "IN DEVELOPMENT", "googlePlay": "", "appStore": "" },
